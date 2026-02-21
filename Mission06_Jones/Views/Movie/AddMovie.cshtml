@@ -2,68 +2,90 @@
 @{
     ViewData["Title"] = "Add Movie";
 }
-<h2>Add a Movie to the Collection</h2>
 
+<h4>@(Model.MovieId == 0 ? "Add New Movie" : "Edit Movie")</h4>
+
+<!--Creates the for to add movies-->
 <form asp-action="AddMovie" method="post">
-    
-    <div>
-        <label asp-for="Title"></label>
-        <input asp-for="Title" class="form-control" required />
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="MovieId" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <!-- Title -->
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
         <span asp-validation-for="Title" class="text-danger"></span>
     </div>
-    
-    <div>
-        <label asp-for="Category"></label>
-        <input asp-for="Category" class="form-control" required />
-        <span asp-validation-for="Category" class="text-danger"></span>
+
+    <!-- Category -->
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId"
+                asp-items="@(new SelectList(ViewBag.Categories, "CategoryId", "CategoryName"))"
+                class="form-select">
+            <option value="">Select Category</option>
+        </select>
     </div>
 
-    <div>
-        <label asp-for="Year"></label>
-        <input asp-for="Year" type="number" class="form-control" required />
+    <!-- Year -->
+    <div class="mb-3">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" type="number" class="form-control" />
         <span asp-validation-for="Year" class="text-danger"></span>
     </div>
 
-    <div>
-        <label asp-for="Director"></label>
-        <input asp-for="Director" class="form-control" required />
-        <span asp-validation-for="Director" class="text-danger"></span>
+    <!-- Director -->
+    <div class="mb-3">
+        <label asp-for="Director" class="form-label"></label>
+        <input asp-for="Director" class="form-control" />
     </div>
-    
-    <div>
-        <label asp-for="Rating"></label>
-        <select asp-for="Rating" class="form-control" required>
-            <option value="">-- Select Rating --</option>
-            <option value="G">G</option>
-            <option value="PG">PG</option>
-            <option value="PG-13">PG-13</option>
-            <option value="R">R</option>
+
+    <!-- Rating -->
+    <div class="mb-3">
+        <label asp-for="Rating" class="form-label"></label>
+        <select asp-for="Rating" class="form-select">
+            <option value="">Select Rating</option>
+            <option>G</option>
+            <option>PG</option>
+            <option>PG-13</option>
+            <option>R</option>
         </select>
-        <span asp-validation-for="Rating" class="text-danger"></span>
     </div>
-    
-    <div>
-        <label asp-for="Edited"></label>
-        <input asp-for="Edited" type="checkbox" /> Yes, edited
-        <span asp-validation-for="Edited" class="text-danger"></span>
-    </div>  
-    
-    <div>
-        <label asp-for="LentTo"></label>  
+
+    <!-- Edited -->
+    <div class="mb-3">
+        <label asp-for="Edited" class="form-label">Edited?</label>
+        <select asp-for="Edited" class="form-select">
+            <option value="false">No</option>
+            <option value="true">Yes</option>
+        </select>
+    </div>
+
+    <!-- Lent To -->
+    <div class="mb-3">
+        <label asp-for="LentTo" class="form-label"></label>
         <input asp-for="LentTo" class="form-control" />
-        <span asp-validation-for="LentTo" class="text-danger"></span>
     </div>
 
-
-    <div>
-        <label asp-for="Notes"></label>
-        <input asp-for="Notes" class="form-control" maxlength="25" />
-        <small>Maximum 25 characters</small>
-        <span asp-validation-for="Notes" class="text-danger"></span>
+    <!-- Copied To Plex -->
+    <div class="mb-3">
+        <label asp-for="CopiedToPlex" class="form-label">Copied to Plex?</label>
+        <select asp-for="CopiedToPlex" class="form-select">
+            <option value="false">No</option>
+            <option value="true">Yes</option>
+        </select>
     </div>
 
-    <br />
+    <!-- Notes -->
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+    </div>
 
-    <button type="submit" class="btn btn-primary">Add Movie</button>
-
+    <div class="mt-3">
+        <input type="submit" value="Save Changes" class="btn btn-primary me-2" />
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
 </form>

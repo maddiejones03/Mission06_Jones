@@ -4,28 +4,26 @@ namespace Mission06_Jones.Models;
 
 public class Movie
 {
-    public int Id { get; set; }
+    public int MovieId { get; set; }       
+    public int? CategoryId { get; set; }
 
     [Required]
-    public string Title { get; set; } = string.Empty;
+    public string Title { get; set; } = "";
 
     [Required]
-    public string Category { get; set; } = string.Empty;
-
-    [Required]
-    [Range(1880, 2030)]
+    [Range(1888, 2100)]
     public int Year { get; set; }
 
-    [Required]
-    public string Director { get; set; } = string.Empty;
+    public string? Director { get; set; }
+    public string? Rating { get; set; }
 
     [Required]
-    public string Rating { get; set; } = string.Empty;
+    public bool Edited { get; set; }
 
-    public bool Edited { get; set; }  
-    
     public string? LentTo { get; set; }
 
-    [StringLength(25)]
-    public string? Notes { get; set; }  
+    [Required]
+    public bool CopiedToPlex { get; set; }
+
+    public string? Notes { get; set; }
 }
